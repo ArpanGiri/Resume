@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arpan Giri | GIS Specialist & Product Developer</title>
+  <meta name="description" content="Arpan Giri — Market Data Production Head at Kentrix.ai. 7+ years in GIS, geospatial analytics and product development." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111a2e;
+      --surface-2: #16223b;
+      --text: #e6ecf5;
+      --muted: #9aa8bf;
+      --accent: #2dd4bf;
+      --accent-2: #38bdf8;
+      --border: #22304d;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f5f7fb;
+        --surface: #ffffff;
+        --surface-2: #eef3f9;
+        --text: #0f1b2d;
+        --muted: #55657d;
+        --accent: #0d9488;
+        --accent-2: #0284c7;
+        --border: #dbe3ee;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      /* subtle contour-map texture */
+      background-image:
+        radial-gradient(circle at 15% 10%, color-mix(in srgb, var(--accent) 10%, transparent) 0, transparent 40%),
+        radial-gradient(circle at 85% 30%, color-mix(in srgb, var(--accent-2) 8%, transparent) 0, transparent 40%);
+      background-attachment: fixed;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1000px; margin: 0 auto; padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .logo { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--text); }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); font-size: .92rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+    main { max-width: 1000px; margin: 0 auto; padding: 0 24px 60px; }
+    section { padding: 56px 0 8px; }
+    h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.6rem; margin-bottom: 24px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    h2::before {
+      content: ""; width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 25%, transparent);
+    }
+
+    /* Hero */
+    .hero { padding: 80px 0 40px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+    .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .82rem; }
+    .hero h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1.1; margin: 10px 0 14px;
+    }
+    .hero .tagline { font-size: 1.2rem; color: var(--text); font-weight: 500; margin-bottom: 10px; }
+    .hero p.sub { color: var(--muted); max-width: 600px; }
+    .avatar {
+      width: 170px; height: 170px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-family: "Space Grotesk", sans-serif; font-size: 3.4rem; font-weight: 700;
+      color: #fff;
+      background: conic-gradient(from 200deg, var(--accent), var(--accent-2), var(--accent));
+      box-shadow: 0 20px 50px -15px color-mix(in srgb, var(--accent) 60%, transparent);
+    }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: .95rem;
+      border: 1px solid var(--border); color: var(--text); background: var(--surface);
+      transition: transform .15s, border-color .15s;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--accent); text-decoration: none; }
+    .btn.primary { background: var(--accent); color: #04211e; border-color: var(--accent); }
+    .btn svg { width: 18px; height: 18px; }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 10px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .stat b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 1.9rem; color: var(--accent); }
+    .stat span { color: var(--muted); font-size: .9rem; }
+
+    /* Cards */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .about p { color: var(--muted); font-size: 1.03rem; }
+    .about p strong { color: var(--text); }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before {
+      content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px;
+      background: linear-gradient(var(--accent), var(--accent-2), var(--border));
+    }
+    .job { position: relative; margin-bottom: 22px; }
+    .job::before {
+      content: ""; position: absolute; left: -27px; top: 26px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--bg); border: 3px solid var(--accent);
+    }
+    .job .company { font-size: .82rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+    .job h3 { font-size: 1.12rem; margin: 2px 0 6px; }
+    .meta { display: flex; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: .88rem; }
+    .meta span { display: inline-flex; align-items: center; gap: 6px; }
+    .job p { color: var(--muted); margin-top: 10px; font-size: .95rem; }
+    .job ul { color: var(--muted); margin: 10px 0 0 18px; font-size: .95rem; }
+    .job ul li { margin-bottom: 4px; }
+    .badge {
+      display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 10px; border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); margin-left: 8px; vertical-align: middle;
+    }
+
+    /* Skills */
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      padding: 8px 16px; border-radius: 999px; font-size: .92rem; font-weight: 500;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .skills-grid h3 { font-size: 1rem; margin-bottom: 14px; color: var(--text); }
+
+    /* Education & publications */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .edu h3, .pub h3 { font-size: 1.02rem; margin-bottom: 4px; }
+    .edu .school { color: var(--accent); font-weight: 600; font-size: .9rem; }
+    .edu .years, .pub .tag { color: var(--muted); font-size: .86rem; margin-top: 6px; }
+    .pub { border-left: 4px solid var(--accent); }
+
+    /* Contact */
+    .contact-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .contact-item { display: flex; gap: 14px; align-items: center; }
+    .contact-item .ic {
+      width: 42px; height: 42px; border-radius: 12px; flex: none;
+      display: grid; place-items: center; background: var(--surface-2); color: var(--accent);
+    }
+    .contact-item .ic svg { width: 20px; height: 20px; }
+    .contact-item small { color: var(--muted); display: block; font-size: .8rem; }
+
+    footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 30px 24px; border-top: 1px solid var(--border); }
+
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; padding-top: 50px; }
+      .avatar { width: 120px; height: 120px; font-size: 2.4rem; order: -1; }
+      .nav-links { display: none; }
+    }
+    @media print {
+      nav, .cta { display: none; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">Arpan<span>.</span>Giri</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <header class="hero">
+      <div>
+        <div class="eyebrow">Market Data Production Head · Kentrix.ai</div>
+        <h1>Arpan Giri</h1>
+        <p class="tagline">Bridging Geospatial Intelligence with Scalable Tech Solutions.</p>
+        <p class="sub">Delivering GIS and location-based, targeted solutions for real business needs. Career coach to hundreds of professionals. Based in the Greater Kolkata Area, India.</p>
+        <div class="cta">
+          <a class="btn primary" href="mailto:giriarpan81@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Email me
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/gisdataheadarpangiri" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4V9Z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn" href="Arpan_Giri_Resume_05.11.2026.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+            Download résumé
+          </a>
+        </div>
+      </div>
+      <div class="avatar" aria-hidden="true">AG</div>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><b>7+</b><span>Years in GIS &amp; geospatial analytics</span></div>
+      <div class="stat"><b>4</b><span>Roles at Kentrix.ai over 4 yrs 9 mos</span></div>
+      <div class="stat"><b>2</b><span>Research publications</span></div>
+      <div class="stat"><b>100s</b><span>Professionals coached</span></div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2>About</h2>
+      <div class="card about">
+        <p>
+          A meticulous, result-oriented <strong>Senior GIS Specialist &amp; Product Developer</strong> with 7+ years of experience and a proven track record of analytical acumen in geospatial data analysis. Deep understanding of <strong>GIS model building, network analysis, hotspot analysis and drive-time analysis</strong>. Experienced in planning and executing multiple projects that identify and deliver micro-level, market-validated geospatial data solutions — with excellent results.
+        </p>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="timeline">
+
+        <div class="job card">
+          <div class="company">Kentrix.ai</div>
+          <h3>Market Data Production Head <span class="badge">Current</span></h3>
+          <div class="meta"><span>📅 May 2026 – Present</span><span>📍 Greater Kolkata Area</span></div>
+          <p>Bridging geospatial intelligence with scalable tech solutions; providing GIS and location-based, detailed targeted solutions for business needs.</p>
+        </div>
+
+        <div class="job card">
+          <div class="company">Kentrix.ai</div>
+          <h3>Senior GIS Specialist &amp; Product Developer</h3>
+          <div class="meta"><span>📅 Apr 2024 – May 2026 · 2 yrs 2 mos</span><span>📍 Mumbai, Maharashtra</span></div>
+        </div>
+
+        <div class="job card">
+          <div class="company">Kentrix.ai</div>
+          <h3>GIS Business Analyst &amp; GIS Product Developer</h3>
+          <div class="meta"><span>📅 Mar 2022 – Mar 2024 · 2 yrs 1 mo</span><span>📍 Kolkata, West Bengal</span></div>
+        </div>
+
+        <div class="job card">
+          <div class="company">LSI Micro Marketing Service India Pvt. Ltd.</div>
+          <h3>GIS Business Analyst &amp; GIS Product Developer</h3>
+          <div class="meta"><span>📅 Jul 2018 – Feb 2022 · 3 yrs 8 mos</span><span>📍 Mumbai, Maharashtra</span></div>
+        </div>
+
+        <div class="job card">
+          <div class="company">MMS.IND (LSI Micro-Marketing Service India Pvt. Ltd.)</div>
+          <h3>GIS Analyst (Intern)</h3>
+          <div class="meta"><span>📅 Dec 2017 – Jun 2018 · 7 mos</span><span>📍 Mumbai, Maharashtra</span></div>
+        </div>
+
+        <div class="job card">
+          <div class="company">Freelance</div>
+          <h3>GIS Expert</h3>
+          <div class="meta"><span>📅 Jul 2017 – Nov 2017 · 5 mos</span><span>📍 Pune, Maharashtra</span></div>
+        </div>
+
+        <div class="job card">
+          <div class="company">Indian Journal of Spatial Science</div>
+          <h3>Project Assistant</h3>
+          <div class="meta"><span>📅 Apr 2017 – May 2017 · 2 mos</span><span>📍 Hooghly, West Bengal</span></div>
+        </div>
+
+        <div class="job card">
+          <div class="company">Indian Society of Spatial Scientists</div>
+          <h3>Project Assistant</h3>
+          <div class="meta"><span>📅 Mar 2016 – Apr 2016 · 2 mos</span><span>📍 Chandannagar, Hooghly, West Bengal</span></div>
+          <p><strong>Project:</strong> An Analysis of the Changing Map of West Bengal with the help of Geospatial Technology.</p>
+          <ul>
+            <li>Studied the changing administrative map of West Bengal in the context of district reorganisation and recommended a better scheme using modern geospatial technology.</li>
+            <li>Produced maps presenting key territorial features visually — essential tools for developers and planners.</li>
+            <li>Analysed the spatial nature of service facilities, central-place zones and buffer areas of government services.</li>
+            <li>Prepared an accurate map preserving historic legacy, geographical perspective and social attributes.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="card">
+          <h3>Geospatial &amp; Analytics</h3>
+          <div class="chips">
+            <span class="chip">GIS Model Building</span>
+            <span class="chip">Network Analysis</span>
+            <span class="chip">Hotspot Analysis</span>
+            <span class="chip">Drive-time Analysis</span>
+            <span class="chip">Location Intelligence</span>
+            <span class="chip">Market Data Production</span>
+            <span class="chip">Cartography</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Development</h3>
+          <div class="chips">
+            <span class="chip">Java</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">HTML</span>
+            <span class="chip">Full-stack Development</span>
+            <span class="chip">GIS Product Development</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <h2>Education</h2>
+      <div class="grid-2">
+        <div class="card edu">
+          <div class="school">upGrad</div>
+          <h3>Full-stack Development</h3>
+          <div class="years">Sep 2024 – Sep 2025</div>
+        </div>
+        <div class="card edu">
+          <div class="school">Symbiosis Institute of Geoinformatics</div>
+          <h3>M.Sc., Geoinformatics</h3>
+          <div class="years">2016 – 2018</div>
+        </div>
+        <div class="card edu">
+          <div class="school">The University of Burdwan</div>
+          <h3>Master's, Geography &amp; Cartography</h3>
+          <div class="years">May 2013 – Dec 2015</div>
+        </div>
+        <div class="card edu">
+          <div class="school">The University of Burdwan</div>
+          <h3>B.A., Geography</h3>
+          <div class="years">2010 – 2013</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications">
+      <h2>Publications</h2>
+      <div class="grid-2">
+        <div class="card pub">
+          <h3>Mapping the Districts of West Bengal using Geospatial Technology</h3>
+          <div class="tag">Geospatial mapping · Administrative geography</div>
+        </div>
+        <div class="card pub">
+          <h3>Urban Heritage Tourism in Chandernagore, India: Revival of Shared Indo-French Legacy</h3>
+          <div class="tag">Heritage tourism · Urban geography</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="card contact-list">
+        <div class="contact-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+          <div><small>Email</small><a href="mailto:giriarpan81@gmail.com">giriarpan81@gmail.com</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4V9Z"/></svg></div>
+          <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/gisdataheadarpangiri" target="_blank" rel="noopener">gisdataheadarpangiri</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+          <div><small>Location</small>Bishnupur, Bankura · West Bengal, India</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="yr"></span> Arpan Giri · Built with HTML &amp; CSS · Hosted on GitHub Pages
+  </footer>
+
+  <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+</body>
+</html>
